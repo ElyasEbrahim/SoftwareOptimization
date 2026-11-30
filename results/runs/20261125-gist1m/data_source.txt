@@ -1,0 +1,1 @@
+gist-960-euclidean.hdf5 sha256 8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a matches the pinned hash

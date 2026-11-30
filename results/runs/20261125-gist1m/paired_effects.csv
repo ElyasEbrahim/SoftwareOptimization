@@ -1,0 +1,14 @@
+effect,cycles,median_ratio,ci_low,ci_high,min_ratio,max_ratio,p_value,q_value,significant
+A/A control (noise floor),10,1.0022,0.991,1.0041,0.9853,1.0115,0.69922,0.69922,no
+Compiler: -ffast-math vs Python flags,10,1.9679,1.9632,1.9743,1.9013,2.2067,0.00195,0.00585,yes
+ISA: hand-written NEON,10,0.9993,0.9945,1.003,0.981,1.0269,0.9043,0.9043,no
+Prefetch: whole-vector window,10,2.0682,2.0322,2.0868,1.9758,2.1433,0.00195,0.00585,yes
+Branches: branchless visited filter,10,1.0143,0.9824,1.0272,0.9553,1.0521,0.61133,0.7336,no
+Loop: batched distances,10,0.9934,0.978,0.9974,0.8268,1.0118,0.04883,0.07325,no
+Loop: early abandon,10,0.9662,0.948,0.9871,0.8838,1.1496,0.27148,0.36197,no
+Stack: add split layout to prefetch,10,1.0611,1.056,1.0782,0.9989,1.1103,0.00391,0.00938,yes
+Stack: add RCM,10,1.0115,1.0034,1.0156,0.987,1.0475,0.0293,0.05023,no
+Stack: add PGO,10,1.0092,1.004,1.0147,0.988,1.0333,0.02539,0.05023,no
+Stack: add branchless filter,10,1.0055,0.9926,1.0115,0.9567,1.031,0.88281,0.9043,no
+Full stack vs baseline,10,2.2348,2.2138,2.2506,2.1905,2.3202,0.00195,0.00585,yes
+Full stack v2 vs baseline,10,2.2419,2.2264,2.2604,2.1377,2.3069,0.00195,0.00585,yes

@@ -1,0 +1,2 @@
+error: validation: neighbor list not renamed in order
+  Control: validator rejects a reordered neighbor list: error: validation: neighbor list not renamed in order

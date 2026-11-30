@@ -1,0 +1,19 @@
+run: 20261128-clean-clone
+dataset: sift
+date: 2026-11-28T02:15:06Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: Apple M3 Max
+hw.perflevel0.physicalcpu: 12
+hw.perflevel1.physicalcpu: 4
+hw.memsize: 68719476736
+hw.pagesize: 16384
+hw.cachelinesize: 128
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 5

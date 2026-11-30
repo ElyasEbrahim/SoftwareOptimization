@@ -1,0 +1,12 @@
+inserted 100000 in 68.4 s
+inserted 200000 in 180.0 s
+inserted 300000 in 311.9 s
+inserted 400000 in 449.2 s
+inserted 500000 in 586.9 s
+inserted 600000 in 723.6 s
+inserted 700000 in 868.4 s
+inserted 800000 in 1020.4 s
+inserted 900000 in 1175.9 s
+inserted 1000000 in 1331.6 s
+built M=16 efConstruction=200 seed=100 in 1331.6 s
+index sha256 43146d634bce6eb2afd72f46443055f25d8ad9c231e63b2cde4073c8815d411b (no pinned graph for gist yet)

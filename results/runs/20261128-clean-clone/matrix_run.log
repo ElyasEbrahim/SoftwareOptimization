@@ -1,0 +1,24 @@
+finished cycle 1 of 5
+finished cycle 2 of 5
+finished cycle 3 of 5
+finished cycle 4 of 5
+finished cycle 5 of 5
+pip               5919.6 qps   0.630x  p99   239.8 us  identical=True
+base              9393.6 qps   1.000x  p99   152.2 us  identical=True
+control           9137.6 qps   0.973x  p99   162.6 us  identical=True
+neon              9368.2 qps   0.997x  p99   149.6 us  identical=True
+pf_stock         10296.4 qps   1.096x  p99   136.2 us  identical=True
+pf_full          21984.3 qps   2.340x  p99    59.6 us  identical=True
+aligned           9517.4 qps   1.013x  p99   148.4 us  identical=True
+split             9524.2 qps   1.014x  p99   150.2 us  identical=True
+bfs              10178.0 qps   1.084x  p99   142.8 us  identical=True
+rcm              10151.7 qps   1.081x  p99   142.2 us  identical=True
+base_pgo          9473.8 qps   1.009x  p99   146.5 us  identical=True
+split_pf         23201.2 qps   2.470x  p99    57.5 us  identical=True
+split_pf_rcm     24287.0 qps   2.585x  p99    52.5 us  identical=True
+full_pgo         24503.8 qps   2.609x  p99    51.8 us  identical=True
+pf_branchless    23328.3 qps   2.483x  p99    55.6 us  identical=True
+pf_batch         22398.5 qps   2.384x  p99    57.5 us  identical=True
+pf_batch_ea      19845.2 qps   2.113x  p99    69.5 us  identical=True
+full_v2_pgo      25329.8 qps   2.697x  p99    51.6 us  identical=True
+full_v2_u8       38817.7 qps   4.132x  p99    33.7 us  identical=True

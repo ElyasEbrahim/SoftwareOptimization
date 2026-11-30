@@ -1,0 +1,22 @@
+effect,cycles,median_ratio,ci_low,ci_high,min_ratio,max_ratio,p_value,q_value,significant
+A/A control (noise floor),5,0.9754,0.9518,1.0057,0.9518,1.0057,0.125,0.125,no
+Compiler: -ffast-math vs Python flags,5,1.5845,1.5347,1.6454,1.5347,1.6454,0.0625,0.08333,no
+ISA: hand-written NEON,5,0.9983,0.9825,1.0151,0.9825,1.0151,1.0,1.0,no
+Prefetch: x86 logic ported to ARM,5,1.1027,1.0427,1.1395,1.0427,1.1395,0.0625,0.08333,no
+Prefetch: whole-vector window,5,2.3549,2.319,2.3651,2.319,2.3651,0.0625,0.08333,no
+Layout: aligned records,5,1.0137,1.0001,1.0488,1.0001,1.0488,0.0625,0.08333,no
+Layout: vectors split from links,5,1.0048,0.9937,1.0574,0.9937,1.0574,0.25,0.29412,no
+Order: BFS,5,1.0871,1.0252,1.1267,1.0252,1.1267,0.0625,0.08333,no
+Order: RCM,5,1.0882,1.0183,1.1226,1.0183,1.1226,0.0625,0.08333,no
+Compiler: PGO,5,1.0073,0.9793,1.0424,0.9793,1.0424,0.5625,0.625,no
+Branches: branchless visited filter,5,1.0569,1.0386,1.0629,1.0386,1.0629,0.0625,0.08333,no
+Loop: batched distances,5,1.0113,0.9889,1.0391,0.9889,1.0391,0.1875,0.23438,no
+Loop: early abandon,5,0.9044,0.863,0.9216,0.863,0.9216,0.0625,0.08333,no
+Stack: add split layout to prefetch,5,1.0773,1.0031,1.0827,1.0031,1.0827,0.0625,0.08333,no
+Stack: add RCM,5,1.0334,1.0137,1.08,1.0137,1.08,0.0625,0.08333,no
+Stack: add PGO,5,1.0071,0.9573,1.0192,0.9573,1.0192,1.0,1.0,no
+Stack: add branchless filter,5,1.0492,1.0078,1.0999,1.0078,1.0999,0.0625,0.08333,no
+Representation: lossless uint8 vectors,5,1.527,1.4394,1.5812,1.4394,1.5812,0.0625,0.08333,no
+Full stack vs baseline,5,2.5818,2.5211,2.7133,2.5211,2.7133,0.0625,0.08333,no
+Full stack v2 vs baseline,5,2.7446,2.6005,2.773,2.6005,2.773,0.0625,0.08333,no
+Full stack v2 with uint8 vs baseline,5,4.1685,3.9169,4.2639,3.9169,4.2639,0.0625,0.08333,no

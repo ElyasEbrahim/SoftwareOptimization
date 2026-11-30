@@ -1,0 +1,1 @@
+{"variant":"count_hops","ef":52,"layout":"packed","order":"none","window":8,"threads":1,"qos":"interactive","vectors":"float","queries":10000,"recall":0.950440,"recall_id":0.949520,"deterministic":true,"load_s":1.534,"transform_s":0.000,"bytes_per_element":652,"distance_calls_per_query":1072.47,"hops_per_query":53.72,"qps":[8644.836],"p50_us":[116.750],"p99_us":[199.875]}

@@ -1,0 +1,4 @@
+variant,samples,cycles_billion,effective_ghz,useful_pct,delivery_pct,processing_pct,discarded_pct
+baseline,4992,18.561,3.718,7.4,2.83,80.44,9.33
+full_stack,4999,18.531,3.707,20.63,3.91,49.43,26.03
+full_stack_v2,5000,18.74,3.748,22.4,3.34,51.03,23.22

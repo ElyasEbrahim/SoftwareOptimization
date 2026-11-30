@@ -1,0 +1,33 @@
+{
+  "source": "sift-128-euclidean.hdf5",
+  "datasets": {
+    "distances": {
+      "file": "distances.fbin",
+      "rows": 10000,
+      "cols": 100,
+      "type": "float32",
+      "sha256": "ca7ce7e97506b62db3559108834741b470acb59c6803b8f23711b82049435775"
+    },
+    "neighbors": {
+      "file": "neighbors.ibin",
+      "rows": 10000,
+      "cols": 100,
+      "type": "int32",
+      "sha256": "b13dbf370590829050f554d747fbf79d43f6d81bd0f7d3b34f1483135af8ebcf"
+    },
+    "test": {
+      "file": "test.fbin",
+      "rows": 10000,
+      "cols": 128,
+      "type": "float32",
+      "sha256": "9b0082b67d0ac55b4c7d42216560344567ad87ce3e75a9d5214a0762f1c15d65"
+    },
+    "train": {
+      "file": "train.fbin",
+      "rows": 1000000,
+      "cols": 128,
+      "type": "float32",
+      "sha256": "8c7b3d999ba3133f865af72df078f77c2d248fdb80571d7ea1f1bb8e1750658e"
+    }
+  }
+}

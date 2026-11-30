@@ -1,0 +1,7 @@
+shapes: train 1000000 x 960, test 1000 x 960, neighbors 1000 x 100, distances 1000 x 100
+train values: range [0, 1.4772], outside integer 0-255: 959966052 of 960000000
+test values:  range [0, 0.7285], outside integer 0-255: 959975 of 960000
+integer data: no (not required)
+ground truth: 10000 top-10 entries checked by brute force in 8.0 s
+ground truth: wrong distances 0, listed neighbors with wrong distance 0
+result: PASS

@@ -1,0 +1,65 @@
+
+== environment ==
+run: 20261124-replication
+date: 2026-11-24T06:59:05Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: unavailable
+hw.perflevel0.physicalcpu: unavailable
+hw.perflevel1.physicalcpu: unavailable
+hw.memsize: unavailable
+hw.pagesize: unavailable
+hw.cachelinesize: unavailable
+hw.perflevel0.l1dcachesize: unavailable
+hw.perflevel0.l2cachesize: unavailable
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 5
+
+== fetch hnswlib and SIFT1M ==
+hnswlib headers match commit ca42672
+SIFT1M matches the pinned hash
+
+== build ==
+built validate_data
+built build_index
+built pip
+built base
+built count
+built neon
+built control
+built pf_stock
+built pf_full
+built split
+built split_pf
+
+== convert and validate SIFT1M ==
+distances: 10000 x 100 float32 -> distances.fbin
+neighbors: 10000 x 100 int32 -> neighbors.ibin
+test: 10000 x 128 float32 -> test.fbin
+train: 1000000 x 128 float32 -> train.fbin
+shapes: train 1000000 x 128, test 10000 x 128, neighbors 10000 x 100, distances 10000 x 100
+train values: range [0.0, 218.0], outside integer 0-255: 0 of 128000000
+test values:  range [0.0, 184.0], outside integer 0-255: 0 of 1280000
+ground truth: 100000 top-10 entries checked by brute force in 6.6 s
+ground truth: wrong distances 0, listed neighbors with wrong distance 0
+result: PASS
+
+== index ==
+inserted 100000 in 13.0 s
+inserted 200000 in 37.6 s
+inserted 300000 in 67.1 s
+inserted 400000 in 98.7 s
+inserted 500000 in 130.4 s
+inserted 600000 in 163.7 s
+inserted 700000 in 196.3 s
+inserted 800000 in 230.5 s
+inserted 900000 in 263.2 s
+inserted 1000000 in 299.0 s
+built M=16 efConstruction=200 seed=100 in 299.0 s
+index sha256 487e655ffa27e1c802aa4bcd590870653b7b5db5b847c0f977765d2bf8e82f78 matches the pinned graph
+
+== recall sweep ==

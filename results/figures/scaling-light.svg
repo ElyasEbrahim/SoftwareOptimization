@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Thread scaling on SIFT1M and GIST1M">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="24.0" y="28.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="600">Throughput as search threads are added</text>
+<text x="24.0" y="47.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Queries per second; threads 13-16 land on the efficiency cores</text>
+<circle cx="29.0" cy="72.0" r="6.5" fill="#fcfcfb"/>
+<circle cx="29.0" cy="72.0" r="4.5" fill="#2a78d6"/>
+<text x="39.0" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Baseline</text>
+<circle cx="121.7" cy="72.0" r="6.5" fill="#fcfcfb"/>
+<circle cx="121.7" cy="72.0" r="4.5" fill="#eb6834"/>
+<text x="131.7" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Float stack</text>
+<circle cx="235.2" cy="72.0" r="6.5" fill="#fcfcfb"/>
+<circle cx="235.2" cy="72.0" r="4.5" fill="#1baf7a"/>
+<text x="245.2" y="76.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">uint8 stack (SIFT only)</text>
+<text x="72.0" y="114.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">SIFT1M</text>
+<line x1="72.0" y1="288.0" x2="294.0" y2="288.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="64.0" y="292.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="242.3" x2="294.0" y2="242.3" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="64.0" y="246.3" font-size="11" fill="#898781" text-anchor="end" font-weight="400">100K</text>
+<line x1="72.0" y1="196.6" x2="294.0" y2="196.6" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="64.0" y="200.6" font-size="11" fill="#898781" text-anchor="end" font-weight="400">200K</text>
+<line x1="72.0" y1="150.9" x2="294.0" y2="150.9" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="64.0" y="154.9" font-size="11" fill="#898781" text-anchor="end" font-weight="400">300K</text>
+<text x="72.0" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">1</text>
+<text x="116.4" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">4</text>
+<text x="175.6" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">8</text>
+<text x="234.8" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">12</text>
+<text x="294.0" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">16</text>
+<line x1="234.8" y1="128.0" x2="234.8" y2="288.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="230.8" y="139.0" font-size="10.5" fill="#898781" text-anchor="end" font-weight="400">12 P-cores</text>
+<text x="183.0" y="324.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">Search threads</text>
+<polyline points="72.0,284.1 86.8,280.3 116.4,273.6 146.0,267.5 175.6,259.9 205.2,253.5 234.8,247.8 264.4,245.9 294.0,244.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="294.0" cy="244.7" r="6" fill="#fcfcfb"/>
+<circle cx="294.0" cy="244.7" r="4" fill="#2a78d6"/>
+<polyline points="72.0,277.4 86.8,266.9 116.4,250.0 146.0,234.8 175.6,223.2 205.2,214.9 234.8,208.9 264.4,211.9 294.0,211.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="294.0" cy="211.4" r="6" fill="#fcfcfb"/>
+<circle cx="294.0" cy="211.4" r="4" fill="#eb6834"/>
+<polyline points="72.0,271.6 86.8,256.2 116.4,227.5 146.0,204.0 175.6,184.5 205.2,161.1 234.8,140.9 264.4,136.7 294.0,131.5" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="294.0" cy="131.5" r="6" fill="#fcfcfb"/>
+<circle cx="294.0" cy="131.5" r="4" fill="#1baf7a"/>
+<text x="304.0" y="135.5" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">uint8 stack</text>
+<text x="304.0" y="215.4" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">Float stack</text>
+<text x="304.0" y="248.7" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">Baseline</text>
+<text x="422.0" y="114.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">GIST1M</text>
+<line x1="422.0" y1="288.0" x2="644.0" y2="288.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="292.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">0</text>
+<line x1="422.0" y1="256.0" x2="644.0" y2="256.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="260.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">1K</text>
+<line x1="422.0" y1="224.0" x2="644.0" y2="224.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="228.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">2K</text>
+<line x1="422.0" y1="192.0" x2="644.0" y2="192.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="196.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">3K</text>
+<line x1="422.0" y1="160.0" x2="644.0" y2="160.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="164.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">4K</text>
+<line x1="422.0" y1="128.0" x2="644.0" y2="128.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="414.0" y="132.0" font-size="11" fill="#898781" text-anchor="end" font-weight="400">5K</text>
+<text x="422.0" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">1</text>
+<text x="466.4" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">4</text>
+<text x="525.6" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">8</text>
+<text x="584.8" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">12</text>
+<text x="644.0" y="305.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">16</text>
+<line x1="584.8" y1="128.0" x2="584.8" y2="288.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="580.8" y="139.0" font-size="10.5" fill="#898781" text-anchor="end" font-weight="400">12 P-cores</text>
+<text x="533.0" y="324.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">Search threads</text>
+<polyline points="422.0,272.5 436.8,260.6 466.4,235.6 496.0,212.4 525.6,197.9 555.2,194.5 584.8,192.2 614.4,197.5 644.0,189.9" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="644.0" cy="189.9" r="6" fill="#fcfcfb"/>
+<circle cx="644.0" cy="189.9" r="4" fill="#2a78d6"/>
+<polyline points="422.0,253.0 436.8,220.8 466.4,167.0 496.0,148.6 525.6,155.5 555.2,148.1 584.8,149.4 614.4,154.2 644.0,150.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="644.0" cy="150.4" r="6" fill="#fcfcfb"/>
+<circle cx="644.0" cy="150.4" r="4" fill="#eb6834"/>
+<text x="654.0" y="154.4" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">Float stack</text>
+<text x="654.0" y="193.9" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">Baseline</text>
+</svg>

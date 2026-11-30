@@ -1,0 +1,4 @@
+variant,change,qps_median,qps_min,qps_max,speedup_vs_base,p50_us,p99_us,recall,bytes_per_element,identical_to_base,deterministic
+base,Baseline: hnswlib C++ build flags,8883.4,8197.4,9506.5,1.0,113.38,199.25,0.95044,652,True,True
+full_v2_pgo,Full stack + branchless filter + PGO,23921.2,22873.1,25983.9,2.693,41.38,68.21,0.95044,652,True,True
+full_v2_u8,Stack v2 with lossless uint8 vectors,36637.5,35035.8,39030.7,4.124,27.0,42.79,0.95044,268,True,True

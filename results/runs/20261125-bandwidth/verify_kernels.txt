@@ -1,0 +1,11 @@
+Kernel lemmas for 128-dimensional vectors with integer components in [0, 255]; largest sum 8,323,200 < 2^24 = 16,777,216
+  K0 subtracting two components is exact                             PROVED  [0.96s]
+  K1 squaring a difference is exact                                  PROVED  [6.39s]
+  K2 every partial sum up to the maximum is representable            PROVED  [0.04s]
+  K3 adding two partial sums is exact                                PROVED  [5.44s]
+  K4 fused square-and-add is exact, all 511 differences              PROVED  [8.61s]
+  K5 uint8 absolute difference squared equals the true square        PROVED  [12.20s]
+  K5 the uint8 kernel's sum converts to float exactly                PROVED  [0.05s]
+  Control: summation order matters above 2^24                        COUNTEREXAMPLE FOUND (expected)  [0.13s]
+  Control: components up to 5000 make some squares inexact           COUNTEREXAMPLE FOUND (expected)  [0.08s]
+  ALL KERNEL CHECKS PASSED (9 of 9)

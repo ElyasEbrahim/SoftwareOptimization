@@ -1,0 +1,17 @@
+finished scaling cycle 1 of 3
+finished scaling cycle 2 of 3
+finished scaling cycle 3 of 3
+base          1 threads interactive       8591 qps    1.00x vs 1 thread   1.00x vs base  identical=True
+base          2 threads interactive      16861 qps    1.96x vs 1 thread   1.00x vs base  identical=True
+base          4 threads interactive      31771 qps    3.70x vs 1 thread   1.00x vs base  identical=True
+base          8 threads interactive      61344 qps    7.14x vs 1 thread   1.00x vs base  identical=True
+base         12 threads interactive      88292 qps   10.28x vs 1 thread   1.00x vs base  identical=True
+base         16 threads interactive      92435 qps   10.76x vs 1 thread   1.00x vs base  identical=True
+base          4 threads background       10087 qps    1.17x vs 1 thread   1.00x vs base  identical=True
+full_v2_pgo   1 threads interactive      23258 qps    1.00x vs 1 thread   2.71x vs base  identical=True
+full_v2_pgo   2 threads interactive      46130 qps    1.98x vs 1 thread   2.74x vs base  identical=True
+full_v2_pgo   4 threads interactive      85086 qps    3.66x vs 1 thread   2.68x vs base  identical=True
+full_v2_pgo   8 threads interactive     141273 qps    6.07x vs 1 thread   2.30x vs base  identical=True
+full_v2_pgo  12 threads interactive     173388 qps    7.46x vs 1 thread   1.96x vs base  identical=True
+full_v2_pgo  16 threads interactive     166570 qps    7.16x vs 1 thread   1.80x vs base  identical=True
+full_v2_pgo   4 threads background       24073 qps    1.03x vs 1 thread   2.39x vs base  identical=True

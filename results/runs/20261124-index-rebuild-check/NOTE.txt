@@ -1,0 +1,4 @@
+This run was stopped on purpose during the tune stage, so the run could restart in a detached
+tmux session. It is kept for one result: rebuilding the index from scratch (FORCE_INDEX=1)
+produced sha256 487e655ffa27e1c802aa4bcd590870653b7b5db5b847c0f977765d2bf8e82f78, the same
+graph the pilot built on 2026-11-23. recall_sweep.jsonl is incomplete because the run was stopped.

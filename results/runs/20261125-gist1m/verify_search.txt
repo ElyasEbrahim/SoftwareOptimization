@@ -1,0 +1,16 @@
+Search-loop lemmas (inductive steps, any list length, any distance values)
+  S1 filter-first loop tracks the stock loop, one neighbor per step      PROVED  [0.00s]
+  S1 pending entries below the count are never overwritten               PROVED  [0.00s]
+  S2 branchless filter tracks the branchy filter, one neighbor per step  PROVED  [0.00s]
+  Control: branchless filter that counts before writing                  COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  S3 precomputing a distance keeps D[j] = dist(P[j]) for every filled slot PROVED  [0.00s]
+  S3 the batched body sees the same distance as the unbatched body       PROVED  [0.00s]
+  S4 early abandon makes the same decision as the full distance          PROVED  [0.00s]
+  Control: early abandon even when the result set is not full            COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  Control: early abandon against a bound below the starting bound        COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  S5 relabeled search tracks the original, one neighbor per step         PROVED  [0.00s]
+  S5 next node to expand, stop decision, and pop commute with relabeling PROVED  [0.00s]
+  S5 upper-layer greedy step picks the relabeled node                    PROVED  [0.00s]
+  S5 each extracted result has the same distance and label               PROVED  [0.00s]
+  Control: relabeling that reorders a neighbor list                      COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  ALL SEARCH CHECKS PASSED (14 of 14)

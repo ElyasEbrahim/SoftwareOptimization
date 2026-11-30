@@ -1,0 +1,4 @@
+effect,cycles,median_ratio,ci_low,ci_high,min_ratio,max_ratio,p_value,q_value,significant
+Representation: lossless uint8 vectors,10,1.5314,1.4784,1.5397,1.4114,1.5886,0.00195,0.00195,yes
+Full stack v2 vs baseline,10,2.7015,2.6443,2.7358,2.54,2.8337,0.00195,0.00195,yes
+Full stack v2 with uint8 vs baseline,10,4.1212,4.0102,4.1499,3.8947,4.1605,0.00195,0.00195,yes

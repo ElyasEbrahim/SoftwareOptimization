@@ -1,0 +1,331 @@
+
+== environment ==
+run: 20261125-bandwidth
+date: 2026-11-25T03:46:23Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: Apple M3 Max
+hw.perflevel0.physicalcpu: 12
+hw.perflevel1.physicalcpu: 4
+hw.memsize: 68719476736
+hw.pagesize: 16384
+hw.cachelinesize: 128
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 10
+
+== fetch hnswlib and SIFT1M ==
+hnswlib headers match commit ca42672
+SIFT1M matches the pinned hash
+
+== build ==
+built validate_data
+built membw
+built build_index
+built pip
+built base
+built count
+built neon
+built control
+built pf_stock
+built pf_full
+built split
+built split_pf
+built pf_branchless
+built pf_batch
+built pf_batch_ea
+built count_hops
+
+== convert and validate SIFT1M ==
+distances: 10000 x 100 float32 -> distances.fbin
+neighbors: 10000 x 100 int32 -> neighbors.ibin
+test: 10000 x 128 float32 -> test.fbin
+train: 1000000 x 128 float32 -> train.fbin
+shapes: train 1000000 x 128, test 10000 x 128, neighbors 10000 x 100, distances 10000 x 100
+train values: range [0.0, 218.0], outside integer 0-255: 0 of 128000000
+test values:  range [0.0, 184.0], outside integer 0-255: 0 of 1280000
+ground truth: 100000 top-10 entries checked by brute force in 6.5 s
+ground truth: wrong distances 0, listed neighbors with wrong distance 0
+result: PASS
+
+== index ==
+reusing the existing index; set FORCE_INDEX=1 to rebuild it
+index sha256 487e655ffa27e1c802aa4bcd590870653b7b5db5b847c0f977765d2bf8e82f78 matches the pinned graph
+
+== recall sweep ==
+smallest ef reaching recall 0.95: 52 (recall 0.9504)
+
+== prefetch window, tuned on held-out queries ==
+window=  1     13035 qps
+window=  2     15746 qps
+window=  3     17573 qps
+window=  4     18505 qps
+window=  6     20200 qps
+window=  8     21154 qps
+window= 12     21524 qps
+window= 16     21175 qps
+window= 24     20639 qps
+window= 32     20644 qps
+best window: 12
+
+== PGO builds, trained on held-out queries ==
+built base_pgo_instr
+built base_pgo
+built full_pgo_instr
+built full_pgo
+built full_v2_pgo_instr
+built full_v2_pgo
+
+== prefetch window for uint8 vectors, tuned on held-out queries ==
+window=  4     27744 qps
+window=  8     36298 qps
+window= 12     37010 qps
+window= 16     37586 qps
+window= 24     38171 qps
+window= 32     37852 qps
+window= 48     37971 qps
+window= 64     38132 qps
+best window: 24
+
+== measurement matrix, 10 cycles ==
+finished cycle 1 of 10
+finished cycle 2 of 10
+finished cycle 3 of 10
+finished cycle 4 of 10
+finished cycle 5 of 10
+finished cycle 6 of 10
+finished cycle 7 of 10
+finished cycle 8 of 10
+finished cycle 9 of 10
+finished cycle 10 of 10
+base              8883.4 qps   1.000x  p99   199.2 us  identical=True
+full_v2_pgo      23921.2 qps   2.693x  p99    68.2 us  identical=True
+full_v2_u8       36637.5 qps   4.124x  p99    42.8 us  identical=True
+Representation: lossless uint8 vectors     1.531x  95% CI [1.478, 1.540]  q=0.00195  significant=yes
+Full stack v2 vs baseline                  2.701x  95% CI [2.644, 2.736]  q=0.00195  significant=yes
+Full stack v2 with uint8 vs baseline       4.121x  95% CI [4.010, 4.150]  q=0.00195  significant=yes
+
+== multi-thread scaling ==
+finished scaling cycle 1 of 3
+finished scaling cycle 2 of 3
+finished scaling cycle 3 of 3
+base          1 threads interactive       8567 qps    1.00x vs 1 thread   1.00x vs base  identical=True
+base          2 threads interactive      16822 qps    1.96x vs 1 thread   1.00x vs base  identical=True
+base          4 threads interactive      31477 qps    3.67x vs 1 thread   1.00x vs base  identical=True
+base          6 threads interactive      44895 qps    5.24x vs 1 thread   1.00x vs base  identical=True
+base          8 threads interactive      61470 qps    7.17x vs 1 thread   1.00x vs base  identical=True
+base         10 threads interactive      75503 qps    8.81x vs 1 thread   1.00x vs base  identical=True
+base         12 threads interactive      87907 qps   10.26x vs 1 thread   1.00x vs base  identical=True
+base         14 threads interactive      91993 qps   10.74x vs 1 thread   1.00x vs base  identical=True
+base         16 threads interactive      94636 qps   11.05x vs 1 thread   1.00x vs base  identical=True
+base          4 threads background        9902 qps    1.16x vs 1 thread   1.00x vs base  identical=True
+full_v2_pgo   1 threads interactive      23219 qps    1.00x vs 1 thread   2.71x vs base  identical=True
+full_v2_pgo   2 threads interactive      46152 qps    1.99x vs 1 thread   2.74x vs base  identical=True
+full_v2_pgo   4 threads interactive      83160 qps    3.58x vs 1 thread   2.64x vs base  identical=True
+full_v2_pgo   6 threads interactive     116397 qps    5.01x vs 1 thread   2.59x vs base  identical=True
+full_v2_pgo   8 threads interactive     141657 qps    6.10x vs 1 thread   2.31x vs base  identical=True
+full_v2_pgo  10 threads interactive     159925 qps    6.89x vs 1 thread   2.12x vs base  identical=True
+full_v2_pgo  12 threads interactive     173004 qps    7.45x vs 1 thread   1.97x vs base  identical=True
+full_v2_pgo  14 threads interactive     166511 qps    7.17x vs 1 thread   1.81x vs base  identical=True
+full_v2_pgo  16 threads interactive     167536 qps    7.21x vs 1 thread   1.77x vs base  identical=True
+full_v2_pgo   4 threads background       21725 qps    0.94x vs 1 thread   2.19x vs base  identical=True
+full_v2_u8    1 threads interactive      35977 qps    1.00x vs 1 thread   4.20x vs base  identical=True
+full_v2_u8    2 threads interactive      69470 qps    1.93x vs 1 thread   4.13x vs base  identical=True
+full_v2_u8    4 threads interactive     132284 qps    3.68x vs 1 thread   4.20x vs base  identical=True
+full_v2_u8    6 threads interactive     183667 qps    5.11x vs 1 thread   4.09x vs base  identical=True
+full_v2_u8    8 threads interactive     226366 qps    6.29x vs 1 thread   3.68x vs base  identical=True
+full_v2_u8   10 threads interactive     277640 qps    7.72x vs 1 thread   3.68x vs base  identical=True
+full_v2_u8   12 threads interactive     321678 qps    8.94x vs 1 thread   3.66x vs base  identical=True
+full_v2_u8   14 threads interactive     330896 qps    9.20x vs 1 thread   3.60x vs base  identical=True
+full_v2_u8   16 threads interactive     342358 qps    9.52x vs 1 thread   3.62x vs base  identical=True
+full_v2_u8    4 threads background       38824 qps    1.08x vs 1 thread   3.92x vs base  identical=True
+
+== memory bandwidth and per-query traffic ==
+{"pattern":"sequential","threads":1,"gbps":62.84,"min":62.54,"max":64.61}
+{"pattern":"sequential","threads":2,"gbps":108.30,"min":107.49,"max":109.29}
+{"pattern":"sequential","threads":4,"gbps":115.87,"min":115.52,"max":118.36}
+{"pattern":"sequential","threads":6,"gbps":120.38,"min":119.99,"max":120.59}
+{"pattern":"sequential","threads":8,"gbps":120.83,"min":119.64,"max":121.28}
+{"pattern":"sequential","threads":10,"gbps":120.83,"min":120.07,"max":121.32}
+{"pattern":"sequential","threads":12,"gbps":119.84,"min":116.88,"max":120.70}
+{"pattern":"sequential","threads":14,"gbps":120.58,"min":120.29,"max":120.68}
+{"pattern":"sequential","threads":16,"gbps":119.73,"min":118.65,"max":120.51}
+{"pattern":"random512","threads":1,"gbps":29.87,"min":23.43,"max":29.87}
+{"pattern":"random512","threads":2,"gbps":55.92,"min":45.89,"max":56.07}
+{"pattern":"random512","threads":4,"gbps":96.13,"min":87.79,"max":96.92}
+{"pattern":"random512","threads":6,"gbps":104.57,"min":100.27,"max":106.20}
+{"pattern":"random512","threads":8,"gbps":108.67,"min":107.73,"max":109.93}
+{"pattern":"random512","threads":10,"gbps":113.10,"min":112.49,"max":113.12}
+{"pattern":"random512","threads":12,"gbps":109.58,"min":109.38,"max":109.86}
+{"pattern":"random512","threads":14,"gbps":105.82,"min":104.34,"max":107.72}
+{"pattern":"random512","threads":16,"gbps":105.55,"min":103.98,"max":105.63}
+{"pattern":"random128","threads":1,"gbps":29.79,"min":22.18,"max":29.94}
+{"pattern":"random128","threads":2,"gbps":55.93,"min":43.73,"max":56.64}
+{"pattern":"random128","threads":4,"gbps":94.01,"min":93.10,"max":96.14}
+{"pattern":"random128","threads":6,"gbps":107.17,"min":107.01,"max":112.08}
+{"pattern":"random128","threads":8,"gbps":111.17,"min":108.91,"max":111.28}
+{"pattern":"random128","threads":10,"gbps":111.76,"min":111.30,"max":112.30}
+{"pattern":"random128","threads":12,"gbps":112.96,"min":111.72,"max":113.19}
+{"pattern":"random128","threads":14,"gbps":111.40,"min":110.87,"max":111.41}
+{"pattern":"random128","threads":16,"gbps":109.80,"min":105.88,"max":110.63}
+per query: 1072.5 distance calls, 53.7 level-0 expansions
+variant      threads      qps   KB/q   demand  capacity   util  p50 us
+base               1     8567  679.6      6.0     29.87    0.2   117.3
+base               2    16822  679.6     11.7     55.92  0.209   119.8
+base               4    31477  679.6     21.9     96.13  0.228   127.3
+base               6    44895  679.6     31.2    104.57  0.299   132.9
+base               8    61470  679.6     42.8    108.67  0.394   129.6
+base              10    75503  679.6     52.5     113.1  0.465   131.6
+base              12    87907  679.6     61.2    109.58  0.558   134.5
+base              14    91993  679.6     64.0    105.82  0.605   139.2
+base              16    94636  679.6     65.9    105.55  0.624   141.3
+full_v2_pgo        1    23219  549.7     13.1     29.87  0.438    42.6
+full_v2_pgo        2    46152  549.7     26.0     55.92  0.465    42.8
+full_v2_pgo        4    83160  549.7     46.8     96.13  0.487    47.0
+full_v2_pgo        6   116397  549.7     65.5    104.57  0.627    50.1
+full_v2_pgo        8   141657  549.7     79.7    108.67  0.734    55.2
+full_v2_pgo       10   159925  549.7     90.0     113.1  0.796    61.0
+full_v2_pgo       12   173004  549.7     97.4    109.58  0.889    67.8
+full_v2_pgo       14   166511  549.7     93.7    105.82  0.886    76.1
+full_v2_pgo       16   167536  549.7     94.3    105.55  0.893    80.2
+full_v2_u8         1    35977  147.5      5.4     29.79  0.182    27.5
+full_v2_u8         2    69470  147.5     10.5     55.93  0.188    28.5
+full_v2_u8         4   132284  147.5     20.0     94.01  0.213    29.7
+full_v2_u8         6   183667  147.5     27.7    107.17  0.259    31.2
+full_v2_u8         8   226366  147.5     34.2    111.17  0.308    34.3
+full_v2_u8        10   277640  147.5     41.9    111.76  0.375    34.6
+full_v2_u8        12   321678  147.5     48.6    112.96   0.43    35.7
+full_v2_u8        14   330896  147.5     50.0     111.4  0.449    37.4
+full_v2_u8        16   342358  147.5     51.7     109.8  0.471    38.6
+
+== report ==
+# Run 20261125-bandwidth
+
+- Machine: Apple M3 Max, macOS 15.8.3 (24H241), power: AC Power
+- Data validation: PASS
+- Index: sha256 487e655ffa27… matches the pinned graph
+- Search setting: ef=52, recall@10 = 0.9504
+- Prefetch window: 12 vectors, tuned on held-out queries
+- Byte-identical top-10 results across all variants: yes
+
+## Throughput, one thread, 10,000 queries
+
+| Variant | Change | QPS | vs baseline | p99 (µs) | Bytes per vector |
+|---|---|---:|---:|---:|---:|
+| base | Baseline: hnswlib C++ build flags | 8,883 | 1.00× | 199.2 | 652 |
+| full_v2_pgo | Full stack + branchless filter + PGO | 23,921 | 2.69× | 68.2 | 652 |
+| full_v2_u8 | Stack v2 with lossless uint8 vectors | 36,638 | 4.12× | 42.8 | 268 |
+
+## Effects measured within each cycle
+
+Median of the per-cycle throughput ratios, with a 95% bootstrap interval. p-values come from an exact sign-flip test, adjusted with Benjamini-Hochberg.
+
+| Effect | Median | 95% CI | Adjusted p | Significant |
+|---|---:|---|---:|---|
+| Representation: lossless uint8 vectors | 1.531× | 1.478 to 1.540 | 0.0019 | yes |
+| Full stack v2 vs baseline | 2.701× | 2.644 to 2.736 | 0.0019 | yes |
+| Full stack v2 with uint8 vs baseline | 4.121× | 4.010 to 4.150 | 0.0019 | yes |
+
+## Multi-thread scaling
+
+| Variant | Threads | QoS | QPS | vs 1 thread | Efficiency | vs baseline | Identical |
+|---|---:|---|---:|---:|---:|---:|---|
+| base | 1 | interactive | 8,567 | 1.00× | 1.0 | 1.00× | True |
+| base | 2 | interactive | 16,822 | 1.96× | 0.982 | 1.00× | True |
+| base | 4 | interactive | 31,477 | 3.67× | 0.919 | 1.00× | True |
+| base | 6 | interactive | 44,895 | 5.24× | 0.873 | 1.00× | True |
+| base | 8 | interactive | 61,470 | 7.17× | 0.897 | 1.00× | True |
+| base | 10 | interactive | 75,503 | 8.81× | 0.881 | 1.00× | True |
+| base | 12 | interactive | 87,907 | 10.26× | 0.855 | 1.00× | True |
+| base | 14 | interactive | 91,993 | 10.74× | 0.767 | 1.00× | True |
+| base | 16 | interactive | 94,636 | 11.05× | 0.69 | 1.00× | True |
+| base | 4 | background | 9,902 | 1.16× | 0.289 | 1.00× | True |
+| full_v2_pgo | 1 | interactive | 23,219 | 1.00× | 1.0 | 2.71× | True |
+| full_v2_pgo | 2 | interactive | 46,152 | 1.99× | 0.994 | 2.74× | True |
+| full_v2_pgo | 4 | interactive | 83,160 | 3.58× | 0.895 | 2.64× | True |
+| full_v2_pgo | 6 | interactive | 116,397 | 5.01× | 0.836 | 2.59× | True |
+| full_v2_pgo | 8 | interactive | 141,657 | 6.10× | 0.763 | 2.31× | True |
+| full_v2_pgo | 10 | interactive | 159,925 | 6.89× | 0.689 | 2.12× | True |
+| full_v2_pgo | 12 | interactive | 173,004 | 7.45× | 0.621 | 1.97× | True |
+| full_v2_pgo | 14 | interactive | 166,511 | 7.17× | 0.512 | 1.81× | True |
+| full_v2_pgo | 16 | interactive | 167,536 | 7.21× | 0.451 | 1.77× | True |
+| full_v2_pgo | 4 | background | 21,725 | 0.94× | 0.234 | 2.19× | True |
+| full_v2_u8 | 1 | interactive | 35,977 | 1.00× | 1.0 | 4.20× | True |
+| full_v2_u8 | 2 | interactive | 69,470 | 1.93× | 0.965 | 4.13× | True |
+| full_v2_u8 | 4 | interactive | 132,284 | 3.68× | 0.919 | 4.20× | True |
+| full_v2_u8 | 6 | interactive | 183,667 | 5.11× | 0.851 | 4.09× | True |
+| full_v2_u8 | 8 | interactive | 226,366 | 6.29× | 0.787 | 3.68× | True |
+| full_v2_u8 | 10 | interactive | 277,640 | 7.72× | 0.772 | 3.68× | True |
+| full_v2_u8 | 12 | interactive | 321,678 | 8.94× | 0.745 | 3.66× | True |
+| full_v2_u8 | 14 | interactive | 330,896 | 9.20× | 0.657 | 3.60× | True |
+| full_v2_u8 | 16 | interactive | 342,358 | 9.52× | 0.595 | 3.62× | True |
+| full_v2_u8 | 4 | background | 38,824 | 1.08× | 0.27 | 3.92× | True |
+
+## Measured memory read bandwidth (GB/s)
+
+| Threads | sequential | random512 | random128 |
+|---:|---:|---:|---:|
+| 1 | 62.84 | 29.87 | 29.79 |
+| 2 | 108.3 | 55.92 | 55.93 |
+| 4 | 115.87 | 96.13 | 94.01 |
+| 6 | 120.38 | 104.57 | 107.17 |
+| 8 | 120.83 | 108.67 | 111.17 |
+| 10 | 120.83 | 113.1 | 111.76 |
+| 12 | 119.84 | 109.58 | 112.96 |
+| 14 | 120.58 | 105.82 | 111.4 |
+| 16 | 119.73 | 105.55 | 109.8 |
+
+## Memory demand versus measured bandwidth
+
+Demand assumes every vector and neighbor list a query touches comes from memory, so it is an upper bound.
+
+| Variant | Threads | QPS | KB per query | Demand (GB/s) | Capacity (GB/s) | Utilization | p50 latency (µs) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base | 1 | 8,567 | 679.6 | 6.0 | 29.87 | 0.2 | 117.3 |
+| base | 2 | 16,822 | 679.6 | 11.7 | 55.92 | 0.209 | 119.8 |
+| base | 4 | 31,477 | 679.6 | 21.9 | 96.13 | 0.228 | 127.3 |
+| base | 6 | 44,895 | 679.6 | 31.2 | 104.57 | 0.299 | 132.9 |
+| base | 8 | 61,470 | 679.6 | 42.8 | 108.67 | 0.394 | 129.6 |
+| base | 10 | 75,503 | 679.6 | 52.5 | 113.1 | 0.465 | 131.6 |
+| base | 12 | 87,907 | 679.6 | 61.2 | 109.58 | 0.558 | 134.5 |
+| base | 14 | 91,993 | 679.6 | 64.0 | 105.82 | 0.605 | 139.2 |
+| base | 16 | 94,636 | 679.6 | 65.9 | 105.55 | 0.624 | 141.3 |
+| full_v2_pgo | 1 | 23,219 | 549.7 | 13.1 | 29.87 | 0.438 | 42.6 |
+| full_v2_pgo | 2 | 46,152 | 549.7 | 26.0 | 55.92 | 0.465 | 42.8 |
+| full_v2_pgo | 4 | 83,160 | 549.7 | 46.8 | 96.13 | 0.487 | 47.0 |
+| full_v2_pgo | 6 | 116,397 | 549.7 | 65.5 | 104.57 | 0.627 | 50.1 |
+| full_v2_pgo | 8 | 141,657 | 549.7 | 79.7 | 108.67 | 0.734 | 55.2 |
+| full_v2_pgo | 10 | 159,925 | 549.7 | 90.0 | 113.1 | 0.796 | 61.0 |
+| full_v2_pgo | 12 | 173,004 | 549.7 | 97.4 | 109.58 | 0.889 | 67.8 |
+| full_v2_pgo | 14 | 166,511 | 549.7 | 93.7 | 105.82 | 0.886 | 76.1 |
+| full_v2_pgo | 16 | 167,536 | 549.7 | 94.3 | 105.55 | 0.893 | 80.2 |
+| full_v2_u8 | 1 | 35,977 | 147.5 | 5.4 | 29.79 | 0.182 | 27.5 |
+| full_v2_u8 | 2 | 69,470 | 147.5 | 10.5 | 55.93 | 0.188 | 28.5 |
+| full_v2_u8 | 4 | 132,284 | 147.5 | 20.0 | 94.01 | 0.213 | 29.7 |
+| full_v2_u8 | 6 | 183,667 | 147.5 | 27.7 | 107.17 | 0.259 | 31.2 |
+| full_v2_u8 | 8 | 226,366 | 147.5 | 34.2 | 111.17 | 0.308 | 34.3 |
+| full_v2_u8 | 10 | 277,640 | 147.5 | 41.9 | 111.76 | 0.375 | 34.6 |
+| full_v2_u8 | 12 | 321,678 | 147.5 | 48.6 | 112.96 | 0.43 | 35.7 |
+| full_v2_u8 | 14 | 330,896 | 147.5 | 50.0 | 111.4 | 0.449 | 37.4 |
+| full_v2_u8 | 16 | 342,358 | 147.5 | 51.7 | 109.8 | 0.471 | 38.6 |
+
+## Stage durations
+
+```
+env: 0 s
+fetch: 1 s
+build: 19 s
+data: 7 s
+index: 1 s
+tune: 226 s
+matrix: 189 s
+scaling: 332 s
+bandwidth: 11 s
+```
+
+results: results/runs/20261125-bandwidth

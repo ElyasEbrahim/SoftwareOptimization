@@ -1,0 +1,15 @@
+variant,change,qps_median,qps_min,qps_max,speedup_vs_base,p50_us,p99_us,recall,bytes_per_element,identical_to_base,deterministic
+pip,Python package flags (no -ffast-math),6006.6,5210.6,6126.9,0.632,171.71,228.83,0.95044,652,True,True
+base,Baseline: hnswlib C++ build flags,9500.9,9307.1,9711.1,1.0,108.08,145.0,0.95044,652,True,True
+control,"A/A control: patched header, features off",9491.1,8028.0,9615.8,0.999,108.29,143.71,0.95044,652,True,True
+neon,Hand-written NEON kernel,9503.1,8879.9,9691.1,1.0,108.29,144.12,0.95044,652,True,True
+pf_stock,x86 prefetch logic ported to ARM,10462.5,9210.4,10679.4,1.101,98.17,131.62,0.95044,652,True,True
+pf_full,Whole-vector windowed prefetch,22763.2,22077.6,23103.8,2.396,44.17,55.58,0.95044,652,True,True
+aligned,Cache-line-aligned records,9670.2,9426.0,9780.3,1.018,106.67,141.08,0.95044,768,True,True
+split,Vectors split from links,9739.8,8706.0,9969.1,1.025,105.75,143.96,0.95044,652,True,True
+bfs,BFS graph reordering,10362.4,10181.7,10531.0,1.091,99.25,133.08,0.95044,652,True,True
+rcm,RCM graph reordering,10268.4,9501.4,10468.9,1.081,100.21,140.29,0.95044,652,True,True
+base_pgo,PGO only,9617.2,8356.2,9705.8,1.012,107.29,142.08,0.95044,652,True,True
+split_pf,Split layout + prefetch,23189.1,18433.1,23843.6,2.441,43.08,55.33,0.95044,652,True,True
+split_pf_rcm,Split layout + prefetch + RCM,23884.5,21656.4,24100.9,2.514,42.29,52.79,0.95044,652,True,True
+full_pgo,Split layout + prefetch + RCM + PGO,23854.2,20883.0,24307.2,2.511,42.38,53.21,0.95044,652,True,True

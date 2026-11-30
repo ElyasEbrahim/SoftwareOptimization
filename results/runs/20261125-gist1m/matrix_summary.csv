@@ -1,0 +1,13 @@
+variant,change,qps_median,qps_min,qps_max,speedup_vs_base,p50_us,p99_us,recall,bytes_per_element,identical_to_base,deterministic
+pip,Python package flags (no -ffast-math),245.8,210.7,248.2,0.508,4229.29,5400.17,0.9533,3980,False,True
+base,Baseline: hnswlib C++ build flags,483.6,457.3,487.2,1.0,2157.33,2735.6,0.9533,3980,True,True
+control,"A/A control: patched header, features off",483.9,447.0,487.3,1.001,2157.52,2736.85,0.9533,3980,True,True
+neon,Hand-written NEON kernel,483.3,461.8,486.5,0.999,2158.96,2728.38,0.9533,3980,True,True
+pf_full,Whole-vector windowed prefetch,1000.5,868.6,1022.0,2.069,1035.06,1379.31,0.9533,3980,True,True
+split_pf,Split layout + prefetch,1061.0,1003.6,1069.2,2.194,978.54,1212.27,0.9533,3980,True,True
+split_pf_rcm,Split layout + prefetch + RCM,1070.4,962.3,1087.4,2.213,970.63,1219.98,0.9533,3980,True,True
+full_pgo,Split layout + prefetch + RCM + PGO,1081.0,1049.5,1092.0,2.236,963.12,1186.08,0.9533,3980,True,True
+pf_branchless,Prefetch + branchless visited filter,1008.4,895.7,1031.2,2.085,1028.46,1329.23,0.9533,3980,True,True
+pf_batch,Prefetch + batched distances,984.9,760.1,1005.8,2.037,1049.94,1361.29,0.9533,3980,True,True
+pf_batch_ea,Prefetch + batched distances + early abandon,955.5,829.7,971.4,1.976,1085.27,1404.75,0.9533,3980,True,True
+full_v2_pgo,Full stack + branchless filter + PGO,1084.2,1012.3,1098.7,2.242,959.81,1204.58,0.9533,3980,True,True

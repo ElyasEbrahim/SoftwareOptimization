@@ -1,0 +1,33 @@
+{
+  "source": "gist-960-euclidean.hdf5",
+  "datasets": {
+    "distances": {
+      "file": "distances.fbin",
+      "rows": 1000,
+      "cols": 100,
+      "type": "float32",
+      "sha256": "334de8d65edf729de2c3d2972cc56ed58ae83b79aba6fca1e1459d70bc6b4064"
+    },
+    "neighbors": {
+      "file": "neighbors.ibin",
+      "rows": 1000,
+      "cols": 100,
+      "type": "int32",
+      "sha256": "bba445688df6f531ce0c2f7a041916a283176d0011b192a5f01e18be563b33f1"
+    },
+    "test": {
+      "file": "test.fbin",
+      "rows": 1000,
+      "cols": 960,
+      "type": "float32",
+      "sha256": "220465f0ab851de6890d87ab1dd5081f526da8d214aa7a3849e738e63cad6775"
+    },
+    "train": {
+      "file": "train.fbin",
+      "rows": 1000000,
+      "cols": 960,
+      "type": "float32",
+      "sha256": "fd57967ae1461c453336b9be9621c74a2b5927e74cafa9f5e899a5dc5df6a5b8"
+    }
+  }
+}

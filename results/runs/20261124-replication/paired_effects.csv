@@ -1,0 +1,15 @@
+effect,median_ratio,min_ratio,max_ratio,clear
+A/A control (noise floor),1.0,0.888,1.008,n/a
+Compiler: -ffast-math vs Python flags,1.583,1.557,1.729,yes
+ISA: hand-written NEON,0.998,0.942,1.013,no
+Prefetch: x86 logic ported to ARM,1.103,0.978,1.119,no
+Prefetch: whole-vector window,2.393,2.35,2.424,yes
+Layout: aligned records,1.012,1.007,1.022,no
+Layout: vectors split from links,1.019,0.968,1.037,no
+Order: BFS,1.096,1.071,1.106,yes
+Order: RCM,1.084,1.011,1.099,yes
+Compiler: PGO,1.006,0.895,1.019,no
+Stack: add split layout to prefetch,1.022,0.909,1.033,no
+Stack: add RCM,1.023,0.99,1.159,no
+Stack: add PGO,1.003,0.911,1.04,no
+Full stack vs baseline,2.51,2.255,2.549,yes

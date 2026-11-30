@@ -1,0 +1,238 @@
+
+== environment ==
+run: 20261125-gist1m
+dataset: gist
+date: 2026-11-25T04:49:12Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: Apple M3 Max
+hw.perflevel0.physicalcpu: 12
+hw.perflevel1.physicalcpu: 4
+hw.memsize: 68719476736
+hw.pagesize: 16384
+hw.cachelinesize: 128
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 10
+
+== fetch hnswlib and gist-960-euclidean.hdf5 ==
+hnswlib headers match commit ca42672
+gist-960-euclidean.hdf5 is present
+gist-960-euclidean.hdf5 sha256 8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a matches the pinned hash
+
+== build ==
+built validate_data
+built membw
+built fma_exhaustive
+built build_index
+built pip
+built base
+built count
+built neon
+built control
+built pf_stock
+built pf_full
+built split
+built split_pf
+built pf_branchless
+built pf_batch
+built pf_batch_ea
+built count_hops
+
+== convert and validate gist ==
+distances: 1000 x 100 float32 -> distances.fbin
+neighbors: 1000 x 100 int32 -> neighbors.ibin
+test: 1000 x 960 float32 -> test.fbin
+train: 1000000 x 960 float32 -> train.fbin
+shapes: train 1000000 x 960, test 1000 x 960, neighbors 1000 x 100, distances 1000 x 100
+train values: range [0, 1.4772], outside integer 0-255: 959966052 of 960000000
+test values:  range [0, 0.7285], outside integer 0-255: 959975 of 960000
+integer data: no (not required)
+ground truth: 10000 top-10 entries checked by brute force in 8.0 s
+ground truth: wrong distances 0, listed neighbors with wrong distance 0
+result: PASS
+
+== index ==
+inserted 100000 in 68.4 s
+inserted 200000 in 180.0 s
+inserted 300000 in 311.9 s
+inserted 400000 in 449.2 s
+inserted 500000 in 586.9 s
+inserted 600000 in 723.6 s
+inserted 700000 in 868.4 s
+inserted 800000 in 1020.4 s
+inserted 900000 in 1175.9 s
+inserted 1000000 in 1331.6 s
+built M=16 efConstruction=200 seed=100 in 1331.6 s
+index sha256 43146d634bce6eb2afd72f46443055f25d8ad9c231e63b2cde4073c8815d411b (no pinned graph for gist yet)
+
+== recall sweep ==
+smallest ef reaching recall 0.95: 300 (recall 0.9533)
+
+== prefetch window, tuned on held-out queries ==
+window=  1      1019 qps
+window=  2      1012 qps
+window=  3      1017 qps
+window=  4      1016 qps
+window=  6      1007 qps
+window=  8      1006 qps
+window= 12       999 qps
+window= 16       994 qps
+window= 24       987 qps
+window= 32       987 qps
+best window: 1
+
+== PGO builds, trained on held-out queries ==
+built base_pgo_instr
+built base_pgo
+built full_pgo_instr
+built full_pgo
+built full_v2_pgo_instr
+built full_v2_pgo
+
+== measurement matrix, 10 cycles ==
+finished cycle 1 of 10
+finished cycle 2 of 10
+finished cycle 3 of 10
+finished cycle 4 of 10
+finished cycle 5 of 10
+finished cycle 6 of 10
+finished cycle 7 of 10
+finished cycle 8 of 10
+finished cycle 9 of 10
+finished cycle 10 of 10
+pip                245.8 qps   0.508x  p99  5400.2 us  identical=False
+base               483.6 qps   1.000x  p99  2735.6 us  identical=True
+control            483.9 qps   1.001x  p99  2736.8 us  identical=True
+neon               483.3 qps   0.999x  p99  2728.4 us  identical=True
+pf_full           1000.5 qps   2.069x  p99  1379.3 us  identical=True
+split_pf          1061.0 qps   2.194x  p99  1212.3 us  identical=True
+split_pf_rcm      1070.4 qps   2.213x  p99  1220.0 us  identical=True
+full_pgo          1081.0 qps   2.236x  p99  1186.1 us  identical=True
+pf_branchless     1008.4 qps   2.085x  p99  1329.2 us  identical=True
+pf_batch           984.9 qps   2.037x  p99  1361.3 us  identical=True
+pf_batch_ea        955.5 qps   1.976x  p99  1404.8 us  identical=True
+full_v2_pgo       1084.2 qps   2.242x  p99  1204.6 us  identical=True
+A/A control (noise floor)                  1.002x  95% CI [0.991, 1.004]  q=0.69922  significant=no
+Compiler: -ffast-math vs Python flags      1.968x  95% CI [1.963, 1.974]  q=0.00585  significant=yes
+ISA: hand-written NEON                     0.999x  95% CI [0.995, 1.003]  q=0.9043   significant=no
+Prefetch: whole-vector window              2.068x  95% CI [2.032, 2.087]  q=0.00585  significant=yes
+Branches: branchless visited filter        1.014x  95% CI [0.982, 1.027]  q=0.7336   significant=no
+Loop: batched distances                    0.993x  95% CI [0.978, 0.997]  q=0.07325  significant=no
+Loop: early abandon                        0.966x  95% CI [0.948, 0.987]  q=0.36197  significant=no
+Stack: add split layout to prefetch        1.061x  95% CI [1.056, 1.078]  q=0.00938  significant=yes
+Stack: add RCM                             1.012x  95% CI [1.003, 1.016]  q=0.05023  significant=no
+Stack: add PGO                             1.009x  95% CI [1.004, 1.015]  q=0.05023  significant=no
+Stack: add branchless filter               1.006x  95% CI [0.993, 1.012]  q=0.9043   significant=no
+Full stack vs baseline                     2.235x  95% CI [2.214, 2.251]  q=0.00585  significant=yes
+Full stack v2 vs baseline                  2.242x  95% CI [2.226, 2.260]  q=0.00585  significant=yes
+
+== multi-thread scaling ==
+finished scaling cycle 1 of 3
+finished scaling cycle 2 of 3
+finished scaling cycle 3 of 3
+base          1 threads interactive        485 qps    1.00x vs 1 thread   1.00x vs base  identical=True
+base          2 threads interactive        856 qps    1.77x vs 1 thread   1.00x vs base  identical=True
+base          4 threads interactive       1639 qps    3.38x vs 1 thread   1.00x vs base  identical=True
+base          6 threads interactive       2363 qps    4.87x vs 1 thread   1.00x vs base  identical=True
+base          8 threads interactive       2817 qps    5.81x vs 1 thread   1.00x vs base  identical=True
+base         10 threads interactive       2923 qps    6.03x vs 1 thread   1.00x vs base  identical=True
+base         12 threads interactive       2994 qps    6.18x vs 1 thread   1.00x vs base  identical=True
+base         14 threads interactive       2827 qps    5.83x vs 1 thread   1.00x vs base  identical=True
+base         16 threads interactive       3066 qps    6.33x vs 1 thread   1.00x vs base  identical=True
+base          4 threads background         447 qps    0.92x vs 1 thread   1.00x vs base  identical=True
+full_v2_pgo   1 threads interactive       1095 qps    1.00x vs 1 thread   2.26x vs base  identical=True
+full_v2_pgo   2 threads interactive       2100 qps    1.92x vs 1 thread   2.45x vs base  identical=True
+full_v2_pgo   4 threads interactive       3782 qps    3.46x vs 1 thread   2.31x vs base  identical=True
+full_v2_pgo   6 threads interactive       4355 qps    3.98x vs 1 thread   1.84x vs base  identical=True
+full_v2_pgo   8 threads interactive       4139 qps    3.78x vs 1 thread   1.47x vs base  identical=True
+full_v2_pgo  10 threads interactive       4371 qps    3.99x vs 1 thread   1.50x vs base  identical=True
+full_v2_pgo  12 threads interactive       4330 qps    3.96x vs 1 thread   1.45x vs base  identical=True
+full_v2_pgo  14 threads interactive       4182 qps    3.82x vs 1 thread   1.48x vs base  identical=True
+full_v2_pgo  16 threads interactive       4300 qps    3.93x vs 1 thread   1.40x vs base  identical=True
+full_v2_pgo   4 threads background         603 qps    0.55x vs 1 thread   1.35x vs base  identical=True
+
+== memory bandwidth and per-query traffic ==
+{"pattern":"sequential","threads":1,"gbps":71.53,"min":71.18,"max":73.02}
+{"pattern":"sequential","threads":2,"gbps":123.31,"min":119.17,"max":123.33}
+{"pattern":"sequential","threads":4,"gbps":127.45,"min":126.98,"max":127.57}
+{"pattern":"sequential","threads":6,"gbps":127.63,"min":127.56,"max":127.96}
+{"pattern":"sequential","threads":8,"gbps":127.85,"min":127.81,"max":127.92}
+{"pattern":"sequential","threads":10,"gbps":127.90,"min":127.86,"max":127.95}
+{"pattern":"sequential","threads":12,"gbps":127.58,"min":127.50,"max":127.84}
+{"pattern":"sequential","threads":14,"gbps":126.59,"min":126.44,"max":127.39}
+{"pattern":"sequential","threads":16,"gbps":127.61,"min":127.34,"max":127.66}
+{"pattern":"random512","threads":1,"gbps":32.13,"min":24.65,"max":32.16}
+{"pattern":"random512","threads":2,"gbps":59.94,"min":49.20,"max":59.94}
+{"pattern":"random512","threads":4,"gbps":97.96,"min":94.44,"max":102.07}
+{"pattern":"random512","threads":6,"gbps":110.74,"min":110.55,"max":110.75}
+{"pattern":"random512","threads":8,"gbps":108.43,"min":107.62,"max":110.29}
+{"pattern":"random512","threads":10,"gbps":112.50,"min":112.32,"max":112.69}
+{"pattern":"random512","threads":12,"gbps":116.92,"min":116.47,"max":116.95}
+{"pattern":"random512","threads":14,"gbps":112.11,"min":111.26,"max":112.98}
+{"pattern":"random512","threads":16,"gbps":112.50,"min":112.38,"max":113.00}
+{"pattern":"random128","threads":1,"gbps":32.95,"min":24.24,"max":33.01}
+{"pattern":"random128","threads":2,"gbps":55.60,"min":54.81,"max":62.66}
+{"pattern":"random128","threads":4,"gbps":110.51,"min":109.17,"max":110.78}
+{"pattern":"random128","threads":6,"gbps":97.78,"min":97.77,"max":98.01}
+{"pattern":"random128","threads":8,"gbps":110.45,"min":109.87,"max":110.51}
+{"pattern":"random128","threads":10,"gbps":110.05,"min":108.85,"max":117.88}
+{"pattern":"random128","threads":12,"gbps":118.14,"min":115.40,"max":118.24}
+{"pattern":"random128","threads":14,"gbps":117.89,"min":117.65,"max":118.97}
+{"pattern":"random128","threads":16,"gbps":118.29,"min":117.22,"max":118.75}
+{"pattern":"random3840","threads":1,"gbps":27.50,"min":21.20,"max":27.54}
+{"pattern":"random3840","threads":2,"gbps":52.79,"min":44.51,"max":52.83}
+{"pattern":"random3840","threads":4,"gbps":95.84,"min":89.60,"max":95.91}
+{"pattern":"random3840","threads":6,"gbps":97.72,"min":97.04,"max":97.74}
+{"pattern":"random3840","threads":8,"gbps":99.61,"min":96.84,"max":99.80}
+{"pattern":"random3840","threads":10,"gbps":100.40,"min":100.31,"max":100.71}
+{"pattern":"random3840","threads":12,"gbps":97.17,"min":96.59,"max":97.57}
+{"pattern":"random3840","threads":14,"gbps":93.34,"min":93.01,"max":94.53}
+{"pattern":"random3840","threads":16,"gbps":96.65,"min":93.20,"max":96.84}
+per query: 5186.1 distance calls, 301.2 level-0 expansions
+variant      threads      qps    KB/q   demand  capacity   util   p50 us
+base               1      485 20151.3     10.0      27.5  0.364   2159.2
+base               2      856 20151.3     17.7     52.79  0.335   2421.4
+base               4     1639 20151.3     33.8     95.84  0.353   2472.2
+base               6     2363 20151.3     48.8     97.72  0.499   2433.5
+base               8     2817 20151.3     58.1     99.61  0.584   2805.5
+base              10     2923 20151.3     60.3     100.4  0.601   3263.2
+base              12     2994 20151.3     61.8     97.17  0.636   3689.6
+base              14     2827 20151.3     58.3     93.34  0.625   4402.0
+base              16     3066 20151.3     63.3     96.65  0.655   4532.8
+full_v2_pgo        1     1095 19523.3     21.9      27.5  0.796    952.0
+full_v2_pgo        2     2100 19523.3     42.0     52.79  0.795    987.0
+full_v2_pgo        4     3782 19523.3     75.6     95.84  0.789   1066.7
+full_v2_pgo        6     4355 19523.3     87.1     97.72  0.891   1341.9
+full_v2_pgo        8     4139 19523.3     82.8     99.61  0.831   1815.6
+full_v2_pgo       10     4371 19523.3     87.4     100.4   0.87   2253.2
+full_v2_pgo       12     4330 19523.3     86.6     97.17  0.891   2677.0
+full_v2_pgo       14     4182 19523.3     83.6     93.34  0.896   3211.7
+full_v2_pgo       16     4300 19523.3     86.0     96.65   0.89   3281.6
+
+== formal verification ==
+  Kernel exactness lemmas apply only to integer data, so they are skipped for gist.
+Search-loop lemmas (inductive steps, any list length, any distance values)
+  S1 filter-first loop tracks the stock loop, one neighbor per step      PROVED  [0.00s]
+  S1 pending entries below the count are never overwritten               PROVED  [0.00s]
+  S2 branchless filter tracks the branchy filter, one neighbor per step  PROVED  [0.00s]
+  Control: branchless filter that counts before writing                  COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  S3 precomputing a distance keeps D[j] = dist(P[j]) for every filled slot PROVED  [0.00s]
+  S3 the batched body sees the same distance as the unbatched body       PROVED  [0.00s]
+  S4 early abandon makes the same decision as the full distance          PROVED  [0.00s]
+  Control: early abandon even when the result set is not full            COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  Control: early abandon against a bound below the starting bound        COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  S5 relabeled search tracks the original, one neighbor per step         PROVED  [0.00s]
+  S5 next node to expand, stop decision, and pop commute with relabeling PROVED  [0.00s]
+  S5 upper-layer greedy step picks the relabeled node                    PROVED  [0.00s]
+  S5 each extracted result has the same distance and label               PROVED  [0.00s]
+  Control: relabeling that reorders a neighbor list                      COUNTEREXAMPLE FOUND (expected)  [0.00s]
+  ALL SEARCH CHECKS PASSED (14 of 14)
+
+== checking that each index rewrite implements the proved relabeling ==
+./reproduce.sh: line 225: /Users/elyas/Projects/SoftwareOptimization/bench/build/base:aligned:none:float: No such file or directory

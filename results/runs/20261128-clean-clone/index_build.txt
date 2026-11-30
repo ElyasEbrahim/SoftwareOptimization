@@ -1,0 +1,12 @@
+inserted 100000 in 12.4 s
+inserted 200000 in 35.7 s
+inserted 300000 in 64.1 s
+inserted 400000 in 95.0 s
+inserted 500000 in 125.3 s
+inserted 600000 in 158.6 s
+inserted 700000 in 190.6 s
+inserted 800000 in 224.7 s
+inserted 900000 in 257.4 s
+inserted 1000000 in 292.9 s
+built M=16 efConstruction=200 seed=100 in 292.9 s
+index sha256 487e655ffa27e1c802aa4bcd590870653b7b5db5b847c0f977765d2bf8e82f78 matches the pinned graph

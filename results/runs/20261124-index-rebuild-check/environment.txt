@@ -1,0 +1,18 @@
+run: 20261124-replication
+date: 2026-11-24T06:59:05Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: unavailable
+hw.perflevel0.physicalcpu: unavailable
+hw.perflevel1.physicalcpu: unavailable
+hw.memsize: unavailable
+hw.pagesize: unavailable
+hw.cachelinesize: unavailable
+hw.perflevel0.l1dcachesize: unavailable
+hw.perflevel0.l2cachesize: unavailable
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 5

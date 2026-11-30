@@ -1,0 +1,186 @@
+
+== environment ==
+run: 20261124-replication
+date: 2026-11-24T07:06:02Z
+macOS: 15.8.3 (24H241)
+kernel: Darwin 24.6.0 arm64
+machdep.cpu.brand_string: Apple M3 Max
+hw.perflevel0.physicalcpu: 12
+hw.perflevel1.physicalcpu: 4
+hw.memsize: 68719476736
+hw.pagesize: 16384
+hw.cachelinesize: 128
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+power: AC Power
+developer dir: /Applications/Xcode.app/Contents/Developer
+clang: Apple clang version 17.0.0 (clang-1700.6.4.2)
+python: Python 3.15.2
+hnswlib commit: ca426729609b3221563047ceb269cc1213e0d376
+cycles: 5
+
+== fetch hnswlib and SIFT1M ==
+hnswlib headers match commit ca42672
+SIFT1M matches the pinned hash
+
+== build ==
+built validate_data
+built build_index
+built pip
+built base
+built count
+built neon
+built control
+built pf_stock
+built pf_full
+built split
+built split_pf
+
+== convert and validate SIFT1M ==
+distances: 10000 x 100 float32 -> distances.fbin
+neighbors: 10000 x 100 int32 -> neighbors.ibin
+test: 10000 x 128 float32 -> test.fbin
+train: 1000000 x 128 float32 -> train.fbin
+shapes: train 1000000 x 128, test 10000 x 128, neighbors 10000 x 100, distances 10000 x 100
+train values: range [0.0, 218.0], outside integer 0-255: 0 of 128000000
+test values:  range [0.0, 184.0], outside integer 0-255: 0 of 1280000
+ground truth: 100000 top-10 entries checked by brute force in 6.6 s
+ground truth: wrong distances 0, listed neighbors with wrong distance 0
+result: PASS
+
+== index ==
+reusing the existing index; set FORCE_INDEX=1 to rebuild it
+index sha256 487e655ffa27e1c802aa4bcd590870653b7b5db5b847c0f977765d2bf8e82f78 matches the pinned graph
+
+== recall sweep ==
+smallest ef reaching recall 0.95: 52 (recall 0.9504)
+
+== prefetch window, tuned on held-out queries ==
+window=  1     14089 qps
+window=  2     16779 qps
+window=  3     18751 qps
+window=  4     20119 qps
+window=  6     21867 qps
+window=  8     22919 qps
+window= 12     22701 qps
+window= 16     22836 qps
+window= 24     22097 qps
+window= 32     22065 qps
+best window: 8
+
+== PGO builds, trained on held-out queries ==
+built base_pgo_instr
+built base_pgo
+built full_pgo_instr
+built full_pgo
+
+== measurement matrix, 5 cycles ==
+finished cycle 1 of 5
+finished cycle 2 of 5
+finished cycle 3 of 5
+finished cycle 4 of 5
+finished cycle 5 of 5
+pip               6006.6 qps   0.632x  p99   228.8 us  identical=True
+base              9500.9 qps   1.000x  p99   145.0 us  identical=True
+control           9491.1 qps   0.999x  p99   143.7 us  identical=True
+neon              9503.1 qps   1.000x  p99   144.1 us  identical=True
+pf_stock         10462.5 qps   1.101x  p99   131.6 us  identical=True
+pf_full          22763.2 qps   2.396x  p99    55.6 us  identical=True
+aligned           9670.2 qps   1.018x  p99   141.1 us  identical=True
+split             9739.8 qps   1.025x  p99   144.0 us  identical=True
+bfs              10362.4 qps   1.091x  p99   133.1 us  identical=True
+rcm              10268.4 qps   1.081x  p99   140.3 us  identical=True
+base_pgo          9617.2 qps   1.012x  p99   142.1 us  identical=True
+split_pf         23189.1 qps   2.441x  p99    55.3 us  identical=True
+split_pf_rcm     23884.5 qps   2.514x  p99    52.8 us  identical=True
+full_pgo         23854.2 qps   2.511x  p99    53.2 us  identical=True
+A/A control (noise floor)                 1.000x  [0.888, 1.008]  clear=n/a
+Compiler: -ffast-math vs Python flags     1.583x  [1.557, 1.729]  clear=yes
+ISA: hand-written NEON                    0.998x  [0.942, 1.013]  clear=no
+Prefetch: x86 logic ported to ARM         1.103x  [0.978, 1.119]  clear=no
+Prefetch: whole-vector window             2.393x  [2.350, 2.424]  clear=yes
+Layout: aligned records                   1.012x  [1.007, 1.022]  clear=no
+Layout: vectors split from links          1.019x  [0.968, 1.037]  clear=no
+Order: BFS                                1.096x  [1.071, 1.106]  clear=yes
+Order: RCM                                1.084x  [1.011, 1.099]  clear=yes
+Compiler: PGO                             1.006x  [0.895, 1.019]  clear=no
+Stack: add split layout to prefetch       1.022x  [0.909, 1.033]  clear=no
+Stack: add RCM                            1.023x  [0.990, 1.159]  clear=no
+Stack: add PGO                            1.003x  [0.911, 1.040]  clear=no
+Full stack vs baseline                    2.510x  [2.255, 2.549]  clear=yes
+
+== hardware counters (Instruments) ==
+{'variant': 'baseline', 'samples': 4993, 'cycles_billion': 18.881, 'effective_ghz': 3.781, 'useful_pct': 7.81, 'delivery_pct': 3.13, 'processing_pct': 79.11, 'discarded_pct': 9.94}
+{'variant': 'full_stack', 'samples': 5000, 'cycles_billion': 18.772, 'effective_ghz': 3.754, 'useful_pct': 21.16, 'delivery_pct': 4.26, 'processing_pct': 48.09, 'discarded_pct': 26.48}
+
+== report ==
+# Run 20261124-replication
+
+- Machine: Apple M3 Max, macOS 15.8.3 (24H241), power: AC Power
+- Data validation: PASS
+- Index: sha256 487e655ffa27… matches the pinned graph
+- Search setting: ef=52, recall@10 = 0.9504
+- Prefetch window: 8 vectors, tuned on held-out queries
+- Byte-identical top-10 results across all variants: yes
+
+## Throughput, one thread, 10,000 queries
+
+| Variant | Change | QPS | vs baseline | p99 (µs) | Bytes per vector |
+|---|---|---:|---:|---:|---:|
+| pip | Python package flags (no -ffast-math) | 6,007 | 0.63× | 228.8 | 652 |
+| base | Baseline: hnswlib C++ build flags | 9,501 | 1.00× | 145.0 | 652 |
+| control | A/A control: patched header, features off | 9,491 | 1.00× | 143.7 | 652 |
+| neon | Hand-written NEON kernel | 9,503 | 1.00× | 144.1 | 652 |
+| pf_stock | x86 prefetch logic ported to ARM | 10,462 | 1.10× | 131.6 | 652 |
+| pf_full | Whole-vector windowed prefetch | 22,763 | 2.40× | 55.6 | 652 |
+| aligned | Cache-line-aligned records | 9,670 | 1.02× | 141.1 | 768 |
+| split | Vectors split from links | 9,740 | 1.02× | 144.0 | 652 |
+| bfs | BFS graph reordering | 10,362 | 1.09× | 133.1 | 652 |
+| rcm | RCM graph reordering | 10,268 | 1.08× | 140.3 | 652 |
+| base_pgo | PGO only | 9,617 | 1.01× | 142.1 | 652 |
+| split_pf | Split layout + prefetch | 23,189 | 2.44× | 55.3 | 652 |
+| split_pf_rcm | Split layout + prefetch + RCM | 23,884 | 2.51× | 52.8 | 652 |
+| full_pgo | Split layout + prefetch + RCM + PGO | 23,854 | 2.51× | 53.2 | 652 |
+
+## Effects measured within each cycle
+
+An effect is clear when its ratio in every cycle falls outside the A/A control's range.
+
+| Effect | Median | Range | Clear |
+|---|---:|---|---|
+| A/A control (noise floor) | 1.000× | 0.888 to 1.008 | n/a |
+| Compiler: -ffast-math vs Python flags | 1.583× | 1.557 to 1.729 | yes |
+| ISA: hand-written NEON | 0.998× | 0.942 to 1.013 | no |
+| Prefetch: x86 logic ported to ARM | 1.103× | 0.978 to 1.119 | no |
+| Prefetch: whole-vector window | 2.393× | 2.350 to 2.424 | yes |
+| Layout: aligned records | 1.012× | 1.007 to 1.022 | no |
+| Layout: vectors split from links | 1.019× | 0.968 to 1.037 | no |
+| Order: BFS | 1.096× | 1.071 to 1.106 | yes |
+| Order: RCM | 1.084× | 1.011 to 1.099 | yes |
+| Compiler: PGO | 1.006× | 0.895 to 1.019 | no |
+| Stack: add split layout to prefetch | 1.022× | 0.909 to 1.033 | no |
+| Stack: add RCM | 1.023× | 0.990 to 1.159 | no |
+| Stack: add PGO | 1.003× | 0.911 to 1.040 | no |
+| Full stack vs baseline | 2.510× | 2.255 to 2.549 | yes |
+
+## CPU bottlenecks during queries (Instruments CPU Counters)
+
+| Variant | Useful | Delivery | Processing | Discarded |
+|---|---:|---:|---:|---:|
+| baseline | 7.81% | 3.13% | 79.11% | 9.94% |
+| full_stack | 21.16% | 4.26% | 48.09% | 26.48% |
+
+## Stage durations
+
+```
+env: 1 s
+fetch: 1 s
+build: 13 s
+data: 8 s
+index: 2 s
+tune: 194 s
+matrix: 572 s
+counters: 143 s
+```
+
+results: results/runs/20261124-replication
